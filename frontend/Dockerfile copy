@@ -1,0 +1,16 @@
+FROM node:22
+WORKDIR /app
+COPY package*.json ./
+RUN npm install -g npm@latest
+RUN npm install --legacy-peer-deps
+
+
+COPY . .
+EXPOSE 8000
+RUN chmod +x /app/start_frontend.sh
+
+CMD ["/bin/bash", "/app/start_frontend.sh"]
+
+
+
+

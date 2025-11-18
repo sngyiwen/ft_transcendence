@@ -1,0 +1,22 @@
+{
+  "name": "testing",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest "
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "axios": "^1.11.0",
+    "jest": "^30.0.5",
+    "ts-jest": "^29.4.1"
+  },
+  "dependencies": {
+    "@types/node": "^24.3.0",
+    "https": "^1.0.0"
+  }
+}

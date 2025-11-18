@@ -1,0 +1,38 @@
+
+{
+  "extends": "fastify-tsconfig",
+  "compilerOptions": {
+      "module": "esnext",   // or "nodenext" / "node16"
+      "moduleResolution": "node",
+      "lib": ["esnext", "dom"],
+      "types": ["node"],
+      "typeRoots": ["./types", "./node_modules/@types"],
+      "rootDir": "src",     
+      "esModuleInterop": true,
+      "allowSyntheticDefaultImports": true,
+      "skipLibCheck": true,
+      "resolveJsonModule": true,
+      "outDir": "dist",
+      "sourceMap": true
+  },
+  "include": ["src/**/*.ts","types/*.ts"]
+
+
+  //   "compilerOptions": {
+  //   "target": "ES2020",
+  //   "module": "ESNext",
+  //   "outDir": "dist",
+  //   "rootDir": ".",
+  //   "strict": true,
+  //   "esModuleInterop": true,
+  //   "allowSyntheticDefaultImports": true,
+  //   "skipLibCheck": true,
+  //   "moduleResolution": "node",
+  //   "forceConsistentCasingInFileNames": true,
+  //   "lib": ["DOM", "ES2020"]
+  // },
+  // "include": ["backend/**/*.ts", "backend/types/**/*.d.ts", "frontend/**/*.ts"],
+  // "exclude": ["node_modules"]
+}
+
+

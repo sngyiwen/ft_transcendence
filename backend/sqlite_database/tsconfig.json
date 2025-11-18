@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",              // JS version for output
+    "module": "NodeNext",              // Module system
+    "moduleResolution": "NodeNext",      // Resolve node modules
+    // "allowImportingTsExtensions": true,
+    "noEmit": false,                // if true - doesnt compile to JS file
+      "rootDir": "src",               // so avoid compiling stuff here
+
+    "outDir": "dist",                // Compiled JS files go here
+    "strict": true,                  // Enable strict type checking
+    "esModuleInterop": true,         // Allows import of commonjs modules
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true             // Skip type checking of node_modules
+  },
+  "include": ["src/**/*.ts"]
+}

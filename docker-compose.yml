@@ -1,0 +1,145 @@
+services:
+  ganache:
+    build: 
+      context: ./backend/solidity         # path to your Ganache Dockerfile
+      network: host                       # host networking during build
+    container_name: ganache
+    # network_mode: "host"     # <-- THIS enables host networking
+    # ports:
+    #   - "8545:8545"
+    volumes:
+      - ./backend/solidity/ganache-data:/app/ganache-data
+    restart: always
+  
+    
+  blockchain_api:
+    build: 
+      context: ./backend/blockchain_api         # path to your Ganache Dockerfile
+      additional_contexts:
+         abi: ./backend/solidity/artifacts/contracts/UserWins.sol/
+      network: host                       # host networking during build
+    container_name: blockchain
+    # network_mode: "host"     # <-- THIS enables host networking
+    env_file:
+      - .env
+    # ports:
+    #   - "${BLOCKCHAIN_HOST_PORT}:${BLOCKCHAIN_HOST_PORT}"
+
+    depends_on:
+      - ganache
+    restart: always
+
+  sqlite_database:
+    build: 
+      context: ./backend/sqlite_database         # path to your Ganache Dockerfile
+      network: host                       # host networking during build
+    container_name: sqlite_database
+    # network_mode: "host"     # <-- THIS enables host networking
+    env_file:
+      - .env
+    volumes:
+      - ./backend/sqlite_database/db.sqlite:/app/db.sqlite
+    ports:
+       - "${SQLITE_DB_HOST_PORT}:${SQLITE_DB_HOST_PORT}"
+
+    depends_on:
+      - blockchain_api
+    restart: always
+  
+
+
+  oauth_api:
+    build: 
+      context: ./backend/oauth_2fa_jwt         # path to your Ganache Dockerfile
+      network: host                       # host networking during build
+    container_name: oauth_api
+    # network_mode: "host"     # <-- THIS enables host networking
+    env_file:
+      - .env
+
+    # ports:
+    #   - "${SQLITE_DB_HOST_PORT}:${SQLITE_DB_HOST_PORT}"
+
+    depends_on:
+      - sqlite_database
+    restart: always
+  
+  front_end:
+    build: 
+      context: ./frontend        # path to your Ganache Dockerfile
+      network: host                       # host networking during build
+    container_name: frontend
+    volumes:
+    - frontend_dist:/app  ## frontend_dist is a named volume
+    restart: always
+    depends_on:
+      - oauth_api
+      
+  
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_proxy
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      # -  ./frontend:/usr/share/nginx/html
+      -  frontend_dist:/usr/share/nginx/html/
+
+      # -  ./frontend/dist:/usr/share/nginx/html:ro
+    ports:
+      - "8443:443"
+    depends_on:
+      - blockchain_api
+      - sqlite_database
+      - oauth_api
+      - front_end
+      
+    restart: always
+
+  # front_end:
+  #     build: 
+  #       context: ./frontend        # path to your Ganache Dockerfile
+  #       network: host                       # host networking during build
+  #     container_name: frontend
+  #     volumes:
+  #     - frontend_dist:/app/dist  ## frontend_dist is a named volume
+  #     restart: always
+  #     depends_on:
+  #       - oauth_api
+    
+
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: nginx_proxy
+  #   volumes:
+  #     - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./nginx/certs:/etc/nginx/certs:ro
+  #     -  ./frontend:/usr/share/nginx/html
+  #     -  frontend_dist:/usr/share/nginx/html/dist
+
+  #     # -  ./frontend/dist:/usr/share/nginx/html:ro
+  #   ports:
+  #     - "443:443"
+  #   depends_on:
+  #     - blockchain_api
+  #     - sqlite_database
+  #     - oauth_api
+  #     - front_end
+      
+  #   restart: always
+
+volumes:
+  frontend_dist:
+  # front_end:
+  #     build: 
+  #       context: ./frontend        # path to your Ganache Dockerfile
+
+  #       network: host                       # host networking during build
+  #     container_name: frontend
+  #     ports:
+  #       - "8000:8000"
+  #     depends_on:
+  #       -  nginx
+  #     restart: always
+    

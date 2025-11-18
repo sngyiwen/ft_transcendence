@@ -1,0 +1,30 @@
+{
+  "name": "oauth-jwt-2fa",
+  "version": "1.0.0",
+  "description": "Fastify + OAuth + JWT + 2FA backend",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"tsx backend/server.ts\" \"tsc -w frontend/frontend.ts --outDir dist\"",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "build:frontend": "tsc frontend/frontend.ts --outDir dist"
+
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@fastify/jwt": "^10.0.0",
+    "@fastify/static": "^8.2.0",
+    "dotenv": "^17.2.1",
+    "fastify": "^5.4.0",
+    "fastify-tsconfig": "^3.0.0",
+    "node-fetch": "^3.3.2",
+    "nodemailer": "^7.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "concurrently": "^9.0.0",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  }
+}

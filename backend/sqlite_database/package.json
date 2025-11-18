@@ -1,0 +1,25 @@
+{
+  "name": "sqlite_database",
+  "version": "1.0.0",
+  "description": "Fastify + SQLite service for storing usernames and JWTs",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "dotenv": "^17.2.1",
+    "fastify": "^5.4.0",
+    "node-fetch": "^3.3.2",
+    "sqlite": "^4.0.25",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  }
+}

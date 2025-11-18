@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🔥 ft_transcendance</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link href="/dist/output.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet">
+  <style>
+
+    @keyframes slide {
+      0% {
+        background-position: 0 0;
+      }
+
+      100% {
+        background-position: -150px 150px;
+      }
+    }
+
+    body {
+      background-image: url('/img/snakepong.png') !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    @keyframes slide-in-right {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+    @keyframes slide-out-right {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    @keyframes bounce-in {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes typing {
+      from { width: 0}
+      to {width: 100%};
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: black}
+    }
+
+    .typewriter-text {
+      overflow: hidden;
+      border-right: 0.15em solid black;
+      white-space: nowrap;
+      letter-spacing: 0.15em;
+      animation:
+        typing 3.5s steps(18, end),
+        blink-caret 0.75s step-end infinite;
+    }
+   
+  </style>
+
+
+</head>
+<body
+  class="text-black font-[arial] text-[18px] bg-[yellow] bg-[length:150px_150px] bg-[position:0_0] bg-repeat animate-[slide_2s_linear_infinite] bg-snake-pong">
+  <!-- start nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 border-b-[5px] border-black shadow-lg">
+    <div class="flex justify-between items-center h-16 px-4">
+      <!-- Left Section - Logo -->
+      <div class="flex items-center">
+        <a href="/" class="text-black hover:text-yellow-600 px-3 py-2 text-lg font-medium transition-colors duration-200"
+          style="font-family: 'Press Start 2P', cursive;">
+          <span id="transcendance">FT_TRANSCENDENCE┊·𓆙</span>
+        </a>
+      </div>
+      <!-- Leadership Board-->
+
+      
+      <!-- Right Section - Language Selector -->
+      <div class="flex items-center space-x-4">
+         <button id="scoreBoardBtn" class="focus:outline-none">
+    <img src="img/leadership2.png" alt="Open Modal" class=" hover:opacity-80 transition" />
+  </button>
+        <!-- Language Buttons (Always visible) -->
+        <div class="flex border-[2px] border-black rounded-lg overflow-hidden">
+          <button id="lang-en"
+            class="px-3 py-1 bg-white text-black font-medium hover:bg-yellow-400 transition-colors duration-200 border-r-[1px] border-black text-xs">
+            Eng
+          </button>
+          <button id="lang-zh"
+            class="px-3 py-1 bg-white text-black font-medium hover:bg-yellow-400 transition-colors duration-200 border-r-[1px] border-black text-xs">
+            中
+          </button>
+          <button id="lang-ms"
+            class="px-3 py-1 bg-white text-black font-medium hover:bg-yellow-400 transition-colors duration-200 border-r-[1px] border-black text-xs">
+            BM
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- end of nav -->
+
+
+  <!-- offcanvas -->
+  <div id="sg60OffCanvas"
+    class="hidden fixed bg-red-600/95 text-white w-80 inset-y-0 right-0 shadow-2xl z-[1000] overflow-y-auto">
+    <!-- header theme -->
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-8">
+        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+          <span class="text-red-600 font-bold text-sm">SG60</span>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold">Singapore Special</h2>
+          <h2 class="text-xl font-bold">新加坡特制 🇸🇬</h2>
+          <h2 class="text-xl font-bold">Khas Singapura</h2>
+        </div>
+        <button id="closeSg60" class="text-white hover:text-red-200 text-2xl font-bold">&times;</button>
+      </div>
+      <div class="w-full h-px bg-gray-300 gap-2"></div>
+    </div>
+    <div class="p-6">
+
+      <!-- welcome to secret -->
+      <div class="bg-red-700 rounded-lg p-4 mb-4">
+        <h6 class="font-medium mb-3 flex items-center gap-2">🎉 Secret Code Activated!</h6>
+        <h6 class="font-medium mb-3 flex items-center gap-2"></h6> 🎉 成功解锁!</h6>
+        <h6 class="font-medium mb-3 flex items-center gap-2"></h6> 🎉 Kod Rahsia Diaktifkan!</h6>
+        <div class="space-y-3">
+
+        </div>
+      </div>
+      <!-- Game theme -->
+      <!-- <div class="p-6"> -->
+      <p class="text-sm font-semibold mb-4 flex items-center gap-2">
+        🎨 Themes/ 主题/ Tema Permainan
+      </p>
+      <!-- Snake Theme -->
+      <div class="bg-red-700 rounded-lg p-4 mb-4">
+        <h4 class="font-medium mb-3 flex items-center gap-2">
+          🐍 Snake/ 贪吃蛇/ ular
+        </h4>
+        <div class="space-y-3">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" id="snakeRedWhiteTheme"
+              class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded">
+            <span class="text-sm">🔴⚪️ theme/ 主题/ tema</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" id="snakeOngLai" class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded">
+            <span class="text-sm">Eat ong Lai/黄梨/makan onglai</span>
+          </label>
+          <div class="mt-4 pt-3 border-t border-red-600">
+            <h5 class="text-sm font-medium mb-2">🏃‍♂️ Speed/ 速度/ kelajuan:</h5>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" id="snakeSpeedSlow" name="snakeSpeed" value="slow"
+                  class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300">
+                <span class="text-sm">🐌 Slow/ 慢/ perlahan</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" id="snakeSpeedMedium" name="snakeSpeed" value="medium" checked
+                  class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300">
+                <span class="text-sm">🚶‍♂️ Medium/ 中等/ sederhana</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" id="snakeSpeedFast" name="snakeSpeed" value="fast"
+                  class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300">
+                <span class="text-sm">🏃‍♂️ Fast/ 快/ cepat</span>
+              </label>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+      <!-- Snake pong -->
+      <div class="bg-red-700 rounded-lg p-4 mb-4">
+        <h4 class="font-medium mb-3 flex items-center gap-2">
+          🏓 pong/ 乒乓
+        </h4>
+        <div class="space-y-3">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" id="pongRedWhiteTheme"
+              class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded">
+            <span class="text-sm">🔴⚪️ theme/ 主题/ tema</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" id="pongOngLai" class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded">
+            <span class="text-sm">Ong Lai pong/ 黄梨球 </span>
+          </label>
+          <div class="mt-4 pt-3 border-t border-red-600">
+            <h5 class="text-sm font-medium mb-2">🏃‍♂️ Speed/ 速度/ kelajuan:</h5>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" id="pongSpeedSlow" name="pongSpeed" value="slow"
+                  class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300">
+                <span class="text-sm">🐌 Slow/ 慢/ perlahan</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" id="pongSpeedMedium" name="pongSpeed" value="medium" checked
+                  class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300">
+                <span class="text-sm">🚶‍♂️ Medium/ 中等/ sederhana</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" id="pongSpeedFast" name="pongSpeed" value="fast"
+                  class="w-4 h-4 text-red-600 bg-gray-100 border-gray-300">
+                <span class="text-sm">🏃‍♂️ Fast/ 快/ cepat</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- apply sg60 button -->
+      <button id="applySg60Btn"
+        class="bg-white border-[5px] border-black rounded-xl text-black px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+        <span id="apply-sg60-theme-text">Apply Theme /应用主题/ Guna Tema 🇸🇬 </span>
+      </button>
+      <!-- apply default button -->
+      <button id="applyDefaultBtn"
+        class="bg-white border-[5px] border-black rounded-xl text-black px-14 py-1 mt-3 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+        <span id="apply-default-theme-text"> Reset/重置/Set Semula</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 💬 Leadership Board -->
+<div id="ScoreBoardmodal" class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 inline-flex flex-col items-center px-4 sm:px-8 md:px-16 lg:px-20 py-6 border-[10px] border-black rounded-xl bg-white shadow-[10px_10px_0_rgba(0,0,0,0.2)] z-99999 hidden">
+  <!-- Close Button -->
+  <button id="closeScoreBoardBtn" 
+  class="absolute top-2 right-2 text-gray-500 hover:text-black text-xl z-999">&times;</button>
+
+  <!-- Modal Title -->
+  <h2 class="text-2xl font-bold mb-6 text-center">🏆 Leaderboard • 排行榜 • Kedudukan </h2>
+
+  <!-- Section 1: Most Games Played -->
+  <div class="mb-6  w-full">
+    <h3 class="text-lg font-semibold mb-2 text-blue-700">Top 5 Most Active Players</h3>
+    <ol id="most-played-list" class="list-decimal list-inside text-gray-800 space-y-1">
+      <!-- Items will be injected by JS -->
+    </ol>
+  </div>
+
+  <!-- Section 2: Most Wins -->
+  <div class=" w-full">
+    <h3 class="text-lg font-semibold mb-2 text-green-700">Top 5 Winning Players</h3>
+    <ol id="most-wins-list" class="list-decimal list-inside text-gray-800 space-y-1">
+      <!-- Items will be injected by JS -->
+    </ol>
+  </div>
+</div>
+
+  <!-- end of offcanvas -->
+  
+  <!-- GitHub Login Modal -->
+  <div id="githubLoginModal" class="hidden fixed inset-0 w-full h-full bg-black bg-opacity-80 z-[1100] overflow-y-auto">
+  <!-- <div id="githubLoginModal" class="fixed inset-0 w-full h-full bg-black bg-opacity-80 z-[1100] overflow-y-auto"> -->
+
+    <div
+      class="relative bg-white mx-auto my-auto p-8 w-[90%] max-w-[600px] text-center top-1/2 transform -translate-y-1/2 border-[10px] border-black rounded-xl shadow-[10px_10px_0_rgba(0,0,0,0.2)]">
+      
+      <button id="closeGithubLoginModal"
+        class="absolute top-[10px] right-[20px] text-[30px] bg-none border-none cursor-pointer hover:text-red-600">&times;</button>
+
+      <h2 class="text-2xl mb-6 font-bold" id="github-login-title-text">🏆 Tournament Complete!</h2>
+
+      <!-- Tournament Winner Display -->
+      <div id="winnerDisplay" class="mb-6">
+        <h3 class="text-xl mb-2" id="winner-text">Winner:</h3>
+        <div class="text-3xl font-bold text-yellow-600 bg-black px-4 py-2 rounded-xl inline-block" id="winnerName"></div>
+        <div class="text-lg mt-2" id="final-score-text">Final Result: <span id="finalScore" class="font-bold"></span></div>
+      </div>
+
+      <!-- Login Section -->
+      <div id="loginSection">
+        <p class="text-lg mb-4" id="login-prompt-text">Save your victory to the leaderboard!</p>
+        
+        <!-- GitHub Login Button -->
+        <div id="githubLoginStep">
+          <!-- <button id="github-login-btn" -->
+          <button id="login-btn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-3 mb-4 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500 text-lg font-semibold">
+            <span id="github-login-btn-text">🔑 Login with GitHub</span>
+          </button>
+          
+          <div class="text-sm text-gray-600 mb-4">
+            <span id="github-login-info-text">Secure OAuth login + 2FA verification</span>
+          </div>
+        </div>
+
+        <!-- 2FA Section -->
+        <div id="twofa-container" class="hidden">
+        <!-- <div id="twofa-container" style="display: none;"> -->
+          <p class="text-lg mb-4" id="twofa-prompt-text">Enter 2FA code sent to your email:</p>
+          <!-- <input type="text" id="twofa-code" placeholder="Enter 2FA code" maxlength="6" -->
+          <input type="text" id="code" placeholder="Enter 2FA code" maxlength="6"
+            class="border-[3px] border-black rounded-lg px-4 py-2 mb-4 text-center text-lg font-mono w-48">
+          <br>
+          <button id="verify-2fa-btn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-2 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+            <span id="verify-2fa-btn-text">✅ Verify & Save Score</span>
+          </button>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div id="login-result" class="mt-4 p-3 rounded-lg hidden"></div>
+      </div>
+
+      <!-- Skip Option -->
+      <div class="mt-8 pt-4 border-t-2 border-gray-200">
+        <button id="skip-login-btn"
+          class="bg-gray-200 border-[3px] border-gray-400 rounded-xl px-8 py-2 transition-all duration-200 hover:bg-gray-300 text-gray-700">
+          <span id="skip-login-text">Skip for now</span>
+        </button>
+        <button id="logout-btn"
+          class="bg-red-500 border-[3px] border-red-700 rounded-xl px-8 py-2 ml-4 transition-all duration-200 hover:bg-red-600 text-white">
+          <span id="logout-text">Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SG60 Secret Button-->
+  <div class="hidden fixed bottom-6 right-6 z-[999]" id="sg60Button">
+    <button
+      class="w-16 h-16 bg-red-600 hover:bg-red-700 rounded-full border-white border-4 shadow-lg transition-all duration-300 hover:scale-125 animate-[bounce-in_0.6s_ease-out]">
+      <div class="text-white font-bold text-sm">
+        <div>SG</div>
+        <div>60</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Launch Modal -->
+  <div id="game"
+    class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 inline-flex flex-col items-center px-4 sm:px-8 md:px-16 lg:px-20 py-6 border-[10px] border-black rounded-xl bg-white shadow-[10px_10px_0_rgba(0,0,0,0.2)]">
+    <h1 class= "typewriter-text text-4xl font-bold mb-2" id="play-heading-text"> PLAY. 玩。BERMAIN.</h1>
+    <p id="choose-game-text" class="text-lg mb-6 mt-0">🔥 Choose your game</p>
+    <div class="flex gap-6 justify-between w-full">
+      <button id="snakeButton"
+        class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+        <span id="snake-button-text">Snake 🐍 </span>
+      </button>
+      <button id="pongButton"
+        class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+        <span id="pong-button-text">Pong 🏓></span>
+      </button>
+    </div>
+  </div>
+
+
+  <div class="h-[100vh]"></div>
+
+
+  <!-- cards -->
+  <div id="about" class="flex flex-wrap justify-center gap-8 mt-29">
+    <!-- Card 1 -->
+    <div
+      class="w-[350px] sm:w-[280px] lg:w-[300px] xl:w-[320px] p-4 border-[10px] border-black rounded-xl bg-white shadow-[10px_10px_0_rgba(0,0,0,0.2)] text-center">
+
+      <img src="/img/wes.jpeg" alt="Dev 1" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-black" />
+      <h3 class="text-xl font-bold mb-2" id="wes-name">Wesley Koh</h3>
+      <h4 class="text-xl font-bold mb-2" id="backend-dev-text">Backend Developer</h4>
+
+      <a href="https://github.com/negakyzer/" target="_blank" class="block text-blue-600 hover:underline">
+        GitHub
+      </a>
+      <a href="https://profile-v3.intra.42.fr/users/wkoh" target="_blank" class="block text-blue-600 hover:underline">
+        <span id="wes-ftProfile-text">42 profile</span>
+      </a>
+      <a href="https://www.linkedin.com/in/wesley-k-05bb7987/" target="_blank"
+        class="block text-blue-600 hover:underline">
+        <span id="wes-linkedin-text"> Linkedin</span>
+      </a>
+    </div>
+
+    <!-- Card 2 -->
+    <div
+      class="w-[350px] sm:w-[280px] lg:w-[300px] xl:w-[320px] p-4 border-[10px] border-black rounded-xl bg-white shadow-[10px_10px_0_rgba(0,0,0,0.2)] text-center">
+      <img src="/img/jack.jpeg" alt="Dev 2" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-black" />
+      <h3 class="text-xl font-bold mb-2" id="jack-name">Jack Sng</h3>
+      <h4 class="text-xl font-bold mb-2" id="frontend-dev-text">Frontend Developer</h4>
+
+      <a href="https://github.com/sngyiwen" target="_blank" class="block text-blue-600 hover:underline">
+        GitHub
+      </a>
+      <a href="https://profile-v3.intra.42.fr/users/ysng" target="_blank" class="block text-blue-600 hover:underline">
+        <span id="jack-ftProfile-text">42 profile</span>
+      </a>
+      <a href="https://www.linkedin.com/in/jack-sng/" target="_blank" class="block text-blue-600 hover:underline">
+        <span id="jack-linkedin-text">Linkedin</spanspan>
+      </a>
+    </div>
+
+    <!-- Card 3 -->
+    <div
+      class="w-[350px] sm:w-[280px] lg:w-[300px] xl:w-[320px] p-4 border-[10px] border-black rounded-xl bg-white shadow-[10px_10px_0_rgba(0,0,0,0.2)] text-center">
+      <img src="/img/daryl.jpeg" alt="Dev 3" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-black" />
+      <h3 class="text-xl font-bold mb-2" id="daryl-name">Daryl Ong</h3>
+      <h4 class="text-xl font-bold mb-2" id="game-dev-text">Game Developer</h4>
+
+      <a href="https://github.com/daryloye" target="_blank" class="block text-blue-600 hover:underline">
+        GitHub
+      </a>
+      <a href="https://profile-v3.intra.42.fr/users/daong" target="_blank" class="block text-blue-600 hover:underline">
+        <span id="daryl-ftProfile-text">42 profile</span>
+      </a>
+      <a href="https://www.linkedin.com/in/daryl-ong1/" target="_blank" class="block text-blue-600 hover:underline">
+        <span id="daryl-linkedin-text">Linkedin</span>
+      </a>
+    </div>
+
+    <!-- Card 4 -->
+    <div
+      class="w-[350px] sm:w-[280px] lg:w-[300px] xl:w-[320px] p-4 border-[10px] border-black rounded-xl bg-white shadow-[10px_10px_0_rgba(0,0,0,0.2)] text-center">
+      <img src="/img/eugene.jpeg" alt="Dev 4" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-black" />
+      <h3 class="text-xl font-bold mb-2" id="eugene-name">Eugene Liew</h3>
+      <h4 class="text-xl font-bold mb-2" id="devopweb3-dev-text">Dev Ops and Web3 Developer</h4>
+      <a href="https://github.com/EugeneCT" target="_blank" class="block text-blue-600 hover:underline">
+        GitHub
+      </a>
+      <a href="https://profile-v3.intra.42.fr/users/cliew" target="_blank" class="block text-blue-600 hover:underline">
+        <span id="eugene-ftProfile-text">42 profile</span>
+      </a>
+      <a href="https://www.linkedin.com/in/eugenectliew/" target="_blank" class="block text-blue-600 hover:underline">
+        <span id="eugene-linkedin-text">Linkedin</span>
+      </a>
+    </div>
+  </div>
+  <!-- Pong Modal -->
+  <div id="pongModal" class="hidden fixed inset-0 w-full h-full bg-black bg-opacity-80 z-[1000] overflow-y-auto">
+    <div
+      class="relative bg-white mx-auto my-auto p-5 b w-[90%] max-w-[900px] text-center top-1/2 transform -translate-y-1/2 border-[10px] border-black rounded-xl shadow-[10px_10px_0_rgba(0,0,0,0.2)]">
+      <button id="closePongModal"
+        class="absolute top-[10px] right-[20px] text-[30px] bg-none border-none cursor-pointer hover:text-red-600">&times;</button>
+
+      <h2 class="text-xl mb-8" id="pong-modal-title-text">PONG GAME 🏓</h2>
+
+      <!-- Game Mode Selection Buttons -->
+      <div id="gameModeSelection" class="flex justify-center items-center gap-4 flex-wrap ">
+        <button id="tournamentBtn"
+          class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+          <span id="tournament-btn-text">🏟 Tournament</span>
+        </button>
+
+        <button id="singlePlayerBtn"
+          class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+          <span id="single-player-btn-text">🎮 Single Player</span>
+        </button>
+
+        <button id="twoVsTwoBtn"
+          class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+          <span id="two-vs-two-btn-text">🕹 2 vs 2</spanspan>
+        </button>
+      </div>
+
+      <!-- Single player stepper -->
+      <div id="singlePlayerStepper" class="hidden">
+        <button id="backToModes"
+          class="absolute top-[10px] left-[20px] text-[20px] bg-none border-none cursor-pointer hover:text-red-600 font-bold"><span
+            id="pong-single-player-back">←
+            Back</span>
+        </button>
+        <div class="relative m-0 flex w-full justify-between overflow-hidden p-0 mb-8">
+          <!-- Step 1 -->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center ps-6 after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+              <span id="step1Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-yellow-500 text-black font-bold border-black border-[5px]">
+                1
+              </span>
+              <span class="font-semibold" id="pong-single-player-register-text">Register</span>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center pe-6 before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-['']">
+              <span id="step2Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                2
+              </span>
+              <span class="font-semibold text-gray-400" id="pong-single-player-start-text">Start Game</span>
+            </div>
+          </div>
+        </div>
+        <!-- single player Step 1 Content -->
+        <div id="step1Content" class="w-full p-4">
+          <h3 class="text-lg font-bold mb-4" id="pong-single-player-placeholder">Enter Your Name</h3>
+          <input id="playerNameInput" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Enter your name" maxlength="20">
+          <br>
+          <button id="registerBtn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+            disabled>
+            <span id="pong-single-player-register-player-text">Register Player</span>
+          </button>
+        </div>
+        <!-- single player Step 2 Content (Hidden Initially) -->
+        <div id="step2Content" class="hidden w-full p-4">
+          <h4 class="text-4xl mb-4" id="pong-single-player-welcome-text">Welcome, </h4>
+          <h1 class="text-5xl font-bold mb-4"><span id="welcomePlayerName" class="font-bold text-blue-600"></span>!</h1>
+          <h4 class="text-4xl mb-4" id="pong-single-player-are-you-ready-text">Are you ready?</h4>
+          <button id="startGameBtn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+            🎮 Start
+          </button>
+        </div>
+      </div>
+      <!-- 2 v 2 stepper -->
+      <div id="twoVersusTwoStepper" class="hidden">
+        <button id="backToModesFrom2v2"
+          class="absolute top-[10px] left-[20px] text-[20px] bg-none border-none cursor-pointer hover:text-red-600 font-bold">←
+          Back
+        </button>
+        <div class="relative m-0 flex w-full justify-between overflow-hidden p-0 mb-8">
+          <!-- 2v2 Step 1 register team A -->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center ps-6 after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+              <span id="team1Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-yellow-500 text-black font-bold border-black border-[5px]">
+                1
+              </span>
+              <span class="font-semibold" id="2v2-register-team-a-text">Register Team A</span>
+            </div>
+          </div>
+
+          <!-- 2v2 Step 2 register team B-->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center pe-6 before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-['']">
+              <span id="team2Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                2
+              </span>
+              <span class="font-semibold text-gray-400" id="2v2-register-team-b-text">Register Team B</span>
+            </div>
+          </div>
+          <!-- Step 3 -->
+
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center pe-6 before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-['']">
+              <span id="start2V2Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                3
+              </span>
+              <span class="font-semibold text-gray-400" id="2v2-start-game-txt">Start Game</span>
+            </div>
+          </div>
+        </div>
+        <!-- 2v2 Step 1 Content -->
+        <div id="teamAcontent" class="w-full p-4">
+          <h3 class="text-lg font-bold mb-4" id="team-a-text">Register Team A</h3>
+          <input id="player1Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Player 1 name" maxlength="20">
+          <br>
+          <input id="player2Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Player 2 name" maxlength="20">
+          <br>
+          <button id="registerTeamAbtn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white"
+            disabled>
+            <span id="2v2-register-team-a-btn">Register Team A</span>
+          </button>
+        </div>
+        <!-- 2v2 Step 2 Content -->
+        <div id="teamBcontent" class="w-full p-4 hidden">
+          <h3 class="text-lg font-bold mb-4" id="team-b-text">Register Team B</h3>
+          <input id="player3Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Player 3 name" maxlength="20">
+          <br>
+          <input id="player4Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Player 4 name" maxlength="20">
+          <br>
+          <button id="registerTeamBbtn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white"
+            disabled id="2v2-register-team-b-head">
+            <span id="2v2-register-team-b-btn">Register Team B</span>
+          </button>
+        </div>
+        <!-- 2v2 Step 3 Content (Hidden Initially) -->
+        <div id="start2V2content" class=" w-full p-4 hidden">
+          <h1 class="text-3xl font-bold mb-4" id="2v2-teams-ready-text">Teams Ready!</h1>
+          <div class="flex justify-center gap-8 mb-6">
+            <div class="text-center">
+              <h4 class="font-bold text-blue-600 mb-2" id="teamA">Team A</h4>
+              <p><span id="teamAPlayer1"></span></p>
+              <p><span id="teamAPlayer2"></span></p>
+            </div>
+            <div class="text-center">
+              <h4 class="font-bold text-red-600 mb-2" id="teamB">Team B</h4>
+              <p><span id="teamBPlayer1"></span></p>
+              <p><span id="teamBPlayer2"></span></p>
+            </div>
+          </div>
+          <button id="start2v2GameBtn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+            🎮 Start
+          </button>
+        </div>
+      </div>
+      <!-- tournament stepper -->
+      <div id="tournamentStepper" class="hidden">
+        <button id="backToModesFromTournament"
+          class="absolute top-[10px] left-[20px] text-[20px] bg-none border-none cursor-pointer hover:text-red-600 font-bold"><span
+            id="2v2-pong-back-text">←
+            Back</span>
+        </button>
+        <div class="relative m-0 flex w-full justify-between overflow-hidden p-0 mb-8">
+          <!-- Step 1 register player 1 -->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center ps-6 after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+              <span id="tournament1Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-yellow-500 text-black font-bold border-black border-[5px]">
+                1
+              </span>
+              <span class="font-semibold" id="pong-tournament-player-1-text">Player 1</span>
+            </div>
+          </div>
+
+          <!-- Step 2 register player 2 -->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-[''] after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+
+              <span id="tournament2Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                2
+              </span>
+              <span class="font-semibold text-gray-400" id="pong-tournament-player-2-text">Player 2</span>
+            </div>
+          </div>
+
+          <!-- Step 3 register player 3 -->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-[''] after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+
+              <span id="tournament3Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                3
+              </span>
+              <span class="font-semibold text-gray-400" id="pong-tournament-player-3-text">Player 3</span>
+            </div>
+          </div>
+          <!-- Step 4 register player 4 -->
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-[''] after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+
+              <span id="tournament4Icon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                4
+              </span>
+              <span class="font-semibold text-gray-400" id="pong-tournament-player-4-text">Player 4</span>
+            </div>
+          </div>
+          <!-- Step 5 -->
+
+          <div class="w-[4.5rem] flex-auto">
+            <div
+              class="flex items-center pe-6 before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-['']">
+              <span id="startTournamentIcon"
+                class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                5
+              </span>
+              <span class="font-semibold text-gray-400" id="pong-tournament-start-tournament-text">Start Game</span>
+            </div>
+          </div>
+        </div>
+        <!-- tournament Step 1 Content: Player 1 Registration -->
+        <div id="tournamentStep1Content" class="w-full p-4">
+          <h3 class="text-lg font-bold mb-4" id="2v2-pong-register-player1-text">Register Player 1</h3>
+          <input id="tournamentPlayer1Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Enter your name" maxlength="20">
+          <br>
+          <button id="registerTournamentPlayer1Btn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+            disabled>
+            <span id="2v2-tournament-register-player-1-text">Register Player 1</span>
+          </button>
+        </div>
+        <!-- tournament Step 2 Content: Player 2 Registration -->
+        <div id="tournamentStep2Content" class="hidden w-full p-4">
+          <h3 class="text-lg font-bold mb-4" id="2v2-pong-register-player2-text">Register Player 2</h3>
+          <input id="tournamentPlayer2Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Enter your name" maxlength="20">
+          <br>
+          <button id="registerTournamentPlayer2Btn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+            disabled>
+            <span id="2v2-tournament-register-player-2-text">Register Player 2</span>
+          </button>
+        </div>
+        <!-- tournament Step 3 Content: Player 3 Registration -->
+        <div id="tournamentStep3Content" class="hidden w-full p-4">
+          <h3 class="text-lg font-bold mb-4" id="2v2-pong-register-player3-text">Register Player 3</h3>
+          <input id="tournamentPlayer3Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Enter your name" maxlength="20">
+          <br>
+          <button id="registerTournamentPlayer3Btn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+            disabled>
+            <span id="2v2-tournament-register-player-3-text">Register Player 3</span>
+          </button>
+        </div>
+        <!-- tournament Step 4 Content: Player 4 Registration -->
+        <div id="tournamentStep4Content" class="hidden w-full p-4">
+          <h3 class="text-lg font-bold mb-4" id="2v2-pong-register-player4-text">Register Player 4</h3>
+          <input id="tournamentPlayer4Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+            placeholder="Enter your name" maxlength="20">
+          <br>
+          <button id="registerTournamentPlayer4Btn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+            disabled>
+            <span id="2v2-tournament-register-player-4-text">Register Player 4</span>
+          </button>
+        </div>
+        <!-- tournament Step 5 Content: Player 5 Registration -->
+        <!-- Step 5 Content: Tournament Ready -->
+        <div id="tournamentStep5Content" class="hidden w-full p-4">
+          <h1 class="text-3xl font-bold mb-4" id="2v2-tournament-ready-text">Tournament Ready!</h1>
+          <div class="grid grid-cols-2 gap-4 mb-6 max-w-md mx-auto">
+            <div class="text-center p-3 bg-blue-100 rounded">
+              <h4 class="font-bold text-blue-600 mb-1" id="2v2-pong-show-player1-text">Player 1</h4>
+              <p><span id="tournamentShowPlayer1"></span></p>
+            </div>
+            <div class="text-center p-3 bg-green-100 rounded">
+              <h4 class="font-bold text-green-600 mb-1" id="2v2-pong-show-player2-text">Player 2</h4>
+              <p><span id="tournamentShowPlayer2"></span></p>
+            </div>
+            <div class="text-center p-3 bg-red-100 rounded">
+              <h4 class="font-bold text-red-600 mb-1" id="2v2-pong-show-player3-text">Player 3</h4>
+              <p><span id="tournamentShowPlayer3"></span></p>
+            </div>
+            <div class="text-center p-3 bg-purple-100 rounded">
+              <h4 class="font-bold text-purple-600 mb-1" id="2v2-pong-show-player4-text">Player 4</h4>
+              <p><span id="tournamentShowPlayer4"></span></p>
+            </div>
+          </div>
+          <button id="startTournamentGameBtn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+            <span id="2v2-pong-tournament-btn-text">🏟 Start Tournament</span>
+          </button>
+        </div>
+      </div>
+      <!-- Canvas (hidden initially, can be shown when a game mode is selected) -->
+      <canvas id="gameCanvas" class="w-full h-full mt-6 hidden"></canvas>
+    </div>
+  </div>
+  <!-- snake modal new -->
+  <div id="snakeModal" class="hidden fixed inset-0 w-full h-full bg-black bg-opacity-80 z-[1000] overflow-y-auto">
+    <div class="flex items-center justify-center min-h-full p-4">
+      <div
+        class="relative bg-white p-5 border-[3px] border-black rounded w-[90%] max-w-[900px] text-center max-h-[90vh] overflow-auto">
+        <button id="closeSnakeModal"
+          class="absolute top-[10px] right-[20px] text-[30px] bg-none border-none cursor-pointer hover:text-red-600 z-10">&times;</button>
+        <h2 class="text-xl mb-4" id="snake-modal-title-text">SNAKE GAME 🐍</h2>
+        <!-- Game Mode Selection Buttons -->
+        <div id="snakeGameModeSelection" class="flex justify-center items-center gap-4 flex-wrap ">
+          <button id="snakeTournamentBtn"
+            class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+            <span id="snake-tournament-btn-text">🏟 Tournament</span>
+          </button>
+        </div>
+        <!-- Snake tournamnet stepper -->
+        <div id="snakeTournamentStepper" class="hidden">
+          <button id="snakeBackToModesFromTournament"
+            class="absolute top-[10px] left-[20px] text-[20px] bg-none border-none cursor-pointer hover:text-red-600 font-bold">
+            <span id="snake-back-button-text">← Back</span>
+          </button>
+          <div class="relative m-0 flex w-full justify-between overflow-hidden p-0 mb-8">
+            <!-- Step 1 register player 1 -->
+            <div class="w-[4.5rem] flex-auto">
+              <div
+                class="flex items-center ps-6 after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+                <span id="snakeTournament1Icon"
+                  class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-yellow-500 text-black font-bold border-black border-[5px]">
+                  1
+                </span>
+                <span class="font-semibold" id="snake-player1-stepper-text">Player 1</span>
+              </div>
+            </div>
+
+            <!-- Step 2 register player 2 -->
+            <div class="w-[4.5rem] flex-auto">
+              <div
+                class="flex items-center before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-[''] after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+
+                <span id="snakeTournament2Icon"
+                  class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                  2
+                </span>
+                <span class="font-semibold text-gray-400" id="snake-player2-stepper-text">Player 2</span>
+              </div>
+            </div>
+
+            <!-- Step 3 register player 3 -->
+            <div class="w-[4.5rem] flex-auto">
+              <div
+                class="flex items-center before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-[''] after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+
+                <span id="snakeTournament3Icon"
+                  class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                  3
+                </span>
+                <span class="font-semibold text-gray-400" id="snake-player3-stepper-text">Player 3</span>
+              </div>
+            </div>
+            <!-- Step 4 register player 4 -->
+            <div class="w-[4.5rem] flex-auto">
+              <div
+                class="flex items-center before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-[''] after:ms-2 after:h-px after:w-full after:flex-1 after:bg-neutral-200 after:content-['']">
+
+                <span id="snakeTournament4Icon"
+                  class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                  4
+                </span>
+                <span class="font-semibold text-gray-400" id="snake-player4-stepper-text">Player 4</span>
+              </div>
+            </div>
+            <!-- Step 5 -->
+
+            <div class="w-[4.5rem] flex-auto">
+              <div
+                class="flex items-center pe-6 before:me-2 before:h-px before:w-full before:flex-1 before:bg-neutral-200 before:content-['']">
+                <span id="snakeStartTournamentIcon"
+                  class="my-6 me-2 flex h-[1.938rem] w-[1.938rem] items-center justify-center rounded-full text-sm bg-gray-300 text-gray-600 font-bold border-black border-[5px]">
+                  5
+                </span>
+                <span class="font-semibold text-gray-400" id="snake-start-game-text" Pla>Start Game</span>
+              </div>
+            </div>
+          </div>
+          <!-- tournament Step 1 Content: Player 1 Registration -->
+          <div id="snakeTournamentStep1Content" class="w-full p-4">
+            <h3 class="text-lg font-bold mb-4" id="snake-player1-text">Register Player 1</h3>
+            <input id="snakeTournamentPlayer1Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+              placeholder="Enter your name" maxlength="20">
+            <br>
+            <button id="snakeRegisterTournamentPlayer1Btn"
+              class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+              disabled>
+              Register Player 1
+            </button>
+          </div>
+          <!-- tournament Step 2 Content: Player 2 Registration -->
+          <div id="snakeTournamentStep2Content" class="hidden w-full p-4">
+            <h3 class="text-lg font-bold mb-4" id="snake-player2-text">Register Player 2</h3>
+            <input id="snakeTournamentPlayer2Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+              placeholder="Enter your name" maxlength="20">
+            <br>
+            <button id="snakeRegisterTournamentPlayer2Btn"
+              class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+              disabled>
+              Register Player 2
+            </button>
+          </div>
+          <!-- tournament Step 3 Content: Player 3 Registration -->
+          <div id="snakeTournamentStep3Content" class="hidden w-full p-4">
+            <h3 class="text-lg font-bold mb-4" id="snake-player3-text">Register Player 3</h3>
+            <input id="snakeTournamentPlayer3Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+              placeholder="Enter your name" maxlength="20">
+            <br>
+            <button id="snakeRegisterTournamentPlayer3Btn"
+              class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+              disabled>
+              Register Player 3
+            </button>
+          </div>
+          <!-- tournament Step 4 Content: Player 4 Registration -->
+          <div id="snakeTournamentStep4Content" class="hidden w-full p-4">
+            <h3 class="text-lg font-bold mb-4" id="snake-player4-text">Register Player 4</h3>
+            <input id="snakeTournamentPlayer4Input" type="text" class="border-2 border-gray-300 rounded px-4 py-2 mb-4"
+              placeholder="Enter your name" maxlength="20">
+            <br>
+            <button id="snakeRegisterTournamentPlayer4Btn"
+              class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 disabled:bg-gray-300 disabled:hover:shadow-none disabled:hover:transform-none disabled:cursor-not-allowed disabled:border-white disabled:text-white active:bg-yellow-500"
+              disabled>
+              Register Player 4
+            </button>
+          </div>
+          <!-- tournament Step 5 Content: Tournament Ready -->
+          <div id="snakeTournamentStep5Content" class="hidden w-full p-4">
+            <h1 class="text-3xl font-bold mb-4" id="snake-tournament-ready-text">Tournament Ready!</h1>
+            <div class="grid grid-cols-2 gap-4 mb-6 max-w-md mx-auto">
+              <div class="text-center p-3 bg-blue-100 rounded">
+                <h4 class="font-bold text-blue-600 mb-1" id="snakeTournamentShowPlayer1text">Player 1</h4>
+                <p><span id="snakeTournamentShowPlayer1"></span></p>
+              </div>
+              <div class="text-center p-3 bg-green-100 rounded">
+                <h4 class="font-bold text-green-600 mb-1" id="snakeTournamentShowPlayer2text">Player 2</h4>
+                <p><span id="snakeTournamentShowPlayer2"></span></p>
+              </div>
+              <div class="text-center p-3 bg-red-100 rounded">
+                <h4 class="font-bold text-red-600 mb-1" id="snakeTournamentShowPlayer3text">Player 3</h4>
+                <p><span id="snakeTournamentShowPlayer3"></span></p>
+              </div>
+              <div class="text-center p-3 bg-purple-100 rounded">
+                <h4 class="font-bold text-purple-600 mb-1" id="snakeTournamentShowPlayer4text">Player 4</h4>
+                <p><span id="snakeTournamentShowPlayer4"></span></p>
+              </div>
+            </div>
+            <button id="snakeStartTournamentGameBtn"
+              class="bg-white border-[5px] border-black rounded-xl px-14 py-1 transition-all duration-200 shadow-none hover:shadow-[0.4rem_0.4rem_0_black] hover:-translate-x-1.5 hover:-translate-y-1.5 active:shadow-none active:translate-x-0 active:translate-y-0 active:bg-yellow-500">
+              <span id="snake-tournament-btn-text-2"> Start Tournament</span>
+            </button>
+          </div>
+        </div>
+        <canvas id="snakeCanvas" width="600" height="1000"
+          class="w-full h-auto max-w-full mx-auto mt-6 hidden"></canvas>
+      </div>
+    </div>
+  </div>
+<!-- Footer -->
+<footer class="bg-black">
+  <div class="mt-8 mx-auto max-w-7xl px-6 py-12 lg:px-8">
+    <div class="flex flex-col items-center">
+      <p class="text-center text-sm/6 text-white">2025 &copy; 42 Singapore SUTD 🇸🇬</p>
+      <p class="mt-2 text-center text-sm/6 text-white">Passion Made Possible 🔥</p>
+    </div>
+  </div>
+</footer>
+  <!-- <script type="module" src="./backend/oauth_2fa_jwt/dist/frontend.js/"></script> -->
+  <script>
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Check for refresh during game and redirect immediately
+  //EUGENE, this is a hackish method to prevent page from breaking when user hits refresh. You may have to delete this to align with your devop goals
+  // if (window.location.pathname.includes('/ready') || 
+  //     window.location.pathname.includes('/tournament/player-')) {
+  //     console.log("Page refresh detected during game flow, redirecting to home");
+  //     window.location.replace('/');
+  // }
+  </script>  
+  <script type="module" src="/dist/GitHubLoginModalFrontEndManager.js"></script>
+  <script type="module" src="/dist/router.js"></script>
+  <script type="module" src="/dist/languageManager.js"></script>
+  <script type="module" src="/dist/modal.js"></script>
+  <script type="module" src="/dist/stepper.js"></script>
+  <script type="module" src="/dist/sg60SecretCode.js"></script>
+  <script type="module" src="/dist/ScoreBoard.js"></script>
+
+  
+  <!-- <script type="module" src="./dist/game/ThemeManager.js"></script> -->
+</body>
+</html>
